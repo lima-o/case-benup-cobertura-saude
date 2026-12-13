@@ -3,17 +3,24 @@
 Estudo estatístico com dados públicos sobre a cobertura de planos de saúde **coletivos empresariais**
 nos 1.191 municípios da Região Sul (PR, SC, RS) em 2023. Case técnico de Data Scientist da Benup.
 
+## A história em uma frase
+
+O plano de saúde empresarial é decidido empresa a empresa, e isso cria mercados de trabalho muito diferentes:
+em cada praça, oferecer plano é obrigação ou diferencial, e saber qual dos dois muda a decisão de benefícios do RH.
+
 ## Resultados em uma página
 
-| | |
+| Pergunta | Resposta |
 |---|---|
-| Cobertura na Região Sul | **33,6%** dos vínculos formais privados são titulares de plano empresarial (2,75 mi ÷ 8,18 mi) |
-| Variação entre cidades | de 6% (P5) a 61% (P95); mediana municipal de 21% |
-| Principal fator associado | **salário típico**: +10% ↔ +27% de cobertura (IC 95%: 18% a 36%) |
-| Lacuna estimada | ~190 mil titulares abaixo do esperado fora de polos de emprego (255 mil no total) |
-| Onde | capitais regionais (Londrina, Pelotas, Cascavel, Santa Maria, Passo Fundo), indústria de mão de obra intensiva (Brusque, Arapongas, Rio do Sul), fronteira oeste e Campanha gaúcha |
-| Acima do esperado | regiões de agroindústria (Concórdia, Videira, Joaçaba, Lajeado, Nova Prata) |
-| Descartado | falta de operadoras (correlação 0,01) e troca por planos individuais ou por adesão |
+| Quantos estão sem plano empresarial? | **2 em 3** trabalhadores formais privados do Sul: 5,4 mi. Cobertura de **33,6%** (2,75 mi titulares ÷ 8,18 mi vínculos) |
+| Onde estão, em número de pessoas? | Nas grandes cidades: Curitiba sozinha tem 425 mil; as 26 cidades com mais de 200 mil habitantes concentram 43% |
+| O que explica a cobertura? | **Salário típico** (cidades de menor salário 17%, de maior 39%; +10% de salário ↔ +27% de cobertura). Mas, com o mesmo salário (R$ 2,3 a 2,7 mil), a cobertura vai de 10% a 41% |
+| Achado central | Em 44 cidades dominadas por grandes indústrias de alimentos, com salários parecidos, a cobertura vai de **2% a 63%**: quem define é o empregador, não o setor |
+| Quanto falta frente ao esperado? | **~190 mil** pessoas (estimativa conservadora, sem polos de emprego; 255 mil no total) |
+| Onde está a lacuna? | **96% no interior**. As regiões das três capitais têm 26% dos sem plano e só 4% da lacuna. Maiores lacunas: Londrina, Pelotas, Cascavel, Santa Maria, Passo Fundo, Arapongas, Santa Rosa |
+| Acima do esperado | Meio-oeste catarinense (Concórdia, Videira, Joaçaba), serra gaúcha, Maringá, Lajeado |
+| Para o RH | Onde estão os estabelecimentos com 1.000+ funcionários (1 milhão de empregos), Maringá tem 44% de cobertura e Londrina, a 100 km, 27% |
+| Descartado | Falta de operadoras (correlação 0,01) e troca por planos individuais ou por adesão |
 
 ## Definições
 
@@ -24,6 +31,10 @@ nos 1.191 municípios da Região Sul (PR, SC, RS) em 2023. Case técnico de Data
 - **Fora do escopo:** dependentes, planos odontológicos, qualidade do plano e dados clínicos. Ficam como próximos passos.
 
 ## Método
+
+**Em uma frase:** o modelo é uma régua. Para cada cidade, ele calcula quanto de cobertura cidades com o mesmo perfil
+(salário, setores, porte das empresas, perfil dos trabalhadores, tamanho, estado) costumam ter. A lacuna é
+(esperada − real) × trabalhadores. Exemplo: Pelotas teria 36% pelo perfil e tem 23%; faltam cerca de 8 mil pessoas com plano.
 
 1. **Cobertura esperada:** regressão de **Poisson** (quase-verossimilhança, erros robustos HC1) da contagem de
    titulares com exposição = vínculos. Covariáveis: log do salário típico (média geométrica), participação de setores (base:
@@ -38,6 +49,10 @@ nos 1.191 municípios da Região Sul (PR, SC, RS) em 2023. Case técnico de Data
    teve deviance explicada de 0,53 e o gradient boosting, de 0,44.
 5. **Robustez:** denominador com setor público, titulares até 64 anos, sem cidades com menos de 1.000 vínculos, binomial negativa
    e modelo regional. As correlações de Spearman do ranking ficaram entre 0,78 e 0,995 (`reports/robustez.csv`).
+6. **Análise exploratória orientada ao RH** (`src/07_exploratoria.py`): volume absoluto de sem plano, dispersão por salário,
+   cidades dominadas por um grande empregador do mesmo setor (estabelecimentos 1.000+ da divisão CNAE 10), lacuna
+   capitais × interior e cobertura dos mercados regionais onde estão os grandes empregadores. Resultados em `reports/exploratoria/`.
+   O recorte é sempre por município ou região; nenhuma empresa é identificada.
 
 ## Qualidade dos dados: o que checamos
 
@@ -65,11 +80,12 @@ python src/03_base.py         # base analítica -> data/base_municipio.csv
 python src/04_modelo.py       # modelo, lacuna, regiões, segmentos, validação e robustez -> reports/
 python src/05_figuras.py      # figuras -> reports/figuras/
 python src/06_segmentos_ecologico.py   # tentativa de estimativa por segmento (limitação)
+python src/07_exploratoria.py # análise exploratória e figuras da apresentação -> reports/exploratoria/, reports/figuras/e*.png
 python src/qa_ans_oficial.py  # opcional: confere com os CSVs oficiais da ANS (baixar para RAW_DIR/ans/)
 ```
 
 A primeira consulta abre o navegador para autorizar o acesso ao BigQuery. Os dados agregados já estão
-versionados em `data/`, então os passos 3 a 6 rodam sem BigQuery.
+versionados em `data/`, então os passos 3 a 7 rodam sem BigQuery.
 
 ## Estrutura
 
@@ -78,7 +94,7 @@ sql/       consultas BigQuery (Base dos Dados): RAIS e ANS
 src/       extração, base, modelo, figuras e checagens
 data/      dados agregados por município (versionados)
 reports/   resultados: municipios.csv, regioes.csv, efeitos.csv, robustez.csv, validacao.csv,
-           segmentos_descritivos.csv, resumo.json, figuras/
+           segmentos_descritivos.csv, resumo.json, exploratoria/, figuras/
 ```
 
 ## Limitações
@@ -88,11 +104,12 @@ reports/   resultados: municipios.csv, regioes.csv, efeitos.csv, robustez.csv, v
 - **Inferência ecológica.** Não dá para dizer quais segmentos, dentro de uma cidade, estão descobertos.
 - O perfil econômico explica cerca de 20% da variação de cobertura entre cidades (R² em log, fora da amostra). O restante é local.
 - Ano único (2023). Sem dependentes nem qualidade do plano.
+- O porte da RAIS pública é do **estabelecimento**, não da empresa: redes com muitas unidades pequenas não aparecem como "1.000+".
 
 ## Uso de IA generativa
 
 O autor (Victor Lima) definiu a pergunta de negócio, o foco no RH de grandes empresas (clientes da Benup), o escopo
-(sem dependentes e sem dados clínicos) e revisou cada escolha de método. O **Claude (Anthropic)** escreveu o código, as
+(sem dependentes e sem dados clínicos) e a narrativa da apresentação, e revisou cada escolha de método. O **Claude (Anthropic)** escreveu o código, as
 consultas SQL e a primeira versão dos slides, e propôs métodos que foram discutidos e ajustados.
 
 ## Fontes
