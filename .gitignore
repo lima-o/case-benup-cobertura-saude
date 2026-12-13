@@ -5,3 +5,4 @@ __pycache__/
 .env
 data/raw/
 *.pdf
+data/malha_sul.geojson

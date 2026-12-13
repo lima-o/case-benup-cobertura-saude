@@ -1,0 +1,43 @@
+{
+  "n_municipios": 1191,
+  "vinc_privados": 8176463,
+  "titulares_emp": 2747754,
+  "cobertura_sul": 0.33605655648414234,
+  "cobertura_mediana_municipal": 0.2098501070663811,
+  "alpha_nb": 0.3353102144742663,
+  "pseudo_r2_cs": 1.0,
+  "r2_cv_log_cobertura": 0.20079226841913042,
+  "deviance_cv": 0.5288200650789336,
+  "deviance_cv_gb": 0.43549483614463413,
+  "n_abaixo": 536,
+  "n_acima": 455,
+  "lacuna_total_trab": 255553.18567461835,
+  "lacuna_vinc_em_municipios_abaixo": 3222362.0,
+  "share_variacao_regional": 0.38747527460914644,
+  "spearman_regional_municipal_vs_modelo_regional": 0.7826234400434074,
+  "elasticidade_salario": 2.4812101784610934,
+  "elasticidade_salario_ic": [
+    1.7092581578754433,
+    3.253162199046743
+  ],
+  "elasticidade_salario_regional": 1.08205901671508,
+  "cobertura_p5_p95": [
+    0.06280195068676,
+    0.6145053041783937
+  ],
+  "lacuna_total_sem_polos": 189708.11788906474,
+  "quadrantes": {
+    "abaixo_mercado_fragil": 482,
+    "acima_mercado_fragil": 388,
+    "dentro_do_esperado": 200,
+    "acima_mercado_estruturado": 67,
+    "abaixo_mercado_estruturado": 54
+  },
+  "lacuna_por_quadrante": {
+    "abaixo_mercado_estruturado": 85022.0,
+    "abaixo_mercado_fragil": 169087.0,
+    "acima_mercado_estruturado": 0.0,
+    "acima_mercado_fragil": 0.0,
+    "dentro_do_esperado": 1444.0
+  }
+}
