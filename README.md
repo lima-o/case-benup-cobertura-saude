@@ -13,7 +13,7 @@ em cada praça, oferecer plano é obrigação ou diferencial, e saber qual dos d
 | Pergunta | Resposta |
 |---|---|
 | Quantos estão sem plano empresarial? | **2 em 3** trabalhadores formais privados do Sul: 5,4 mi. Cobertura de **33,6%** (2,75 mi titulares ÷ 8,18 mi vínculos) |
-| Onde estão, em número de pessoas? | Nas grandes cidades: Curitiba sozinha tem 425 mil; as 26 cidades com mais de 200 mil habitantes concentram 43% |
+| Onde estão, em número de pessoas? | Nas grandes cidades: Curitiba sozinha tem 425 mil; as 26 cidades com mais de 200 mil habitantes concentram 41% |
 | O que explica a cobertura? | **Salário típico** (cidades de menor salário 17%, de maior 39%; +10% de salário ↔ +27% de cobertura). Mas, com o mesmo salário (R$ 2,3 a 2,7 mil), a cobertura vai de 10% a 41% |
 | Achado central | Em 44 cidades dominadas por grandes indústrias de alimentos, com salários parecidos, a cobertura vai de **2% a 63%**: quem define é o empregador, não o setor |
 | Quanto falta frente ao esperado? | **~190 mil** pessoas (estimativa conservadora, sem polos de emprego; 255 mil no total) |

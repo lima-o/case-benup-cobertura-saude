@@ -1,7 +1,8 @@
 """Modelo de cobertura esperada e estimativa da lacuna por município.
 
-Modelo: Binomial Negativa (NB2) para a contagem de titulares empresariais, com exposição = vínculos privados
-(offset log(vinc)). exp(coef) = razão de cobertura. Usamos contagem e não proporção porque a cobertura
+Modelo principal: Poisson (erros robustos HC1) para a contagem de titulares empresariais, com exposição = vínculos
+privados (offset log(vinc)). exp(coef) = razão de cobertura. A Binomial Negativa (NB2) entra para estimar a dispersão
+(alpha, usada no encolhimento) e como teste de robustez. Usamos contagem e não proporção porque a cobertura
 pode passar de 100% (residência x local de trabalho), o que um logit não acomoda.
 
 Lacuna: razão observado/esperado (O/E) com encolhimento empírico-bayesiano (conjugado Gama da NB2):
